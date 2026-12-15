@@ -1,0 +1,4 @@
+firmware/sima/generic/build/
+.cache/
+build/
+managed_components/

@@ -3,3 +3,4 @@ firmware/sima/generic/build/
 build/
 managed_components/
 */.clangd
+__pycache__/

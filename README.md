@@ -21,12 +21,12 @@ flowchart LR
     D <-->|radio| K[Knights: ESP32-S3 mini]
 ```
 
-Each Knight has an IMU and ToF sensors. The camera position is fused with the IMU.
+Each Knight has an IMU, ToF, and maybe encoders. The camera position is fused with the IMU.
 
 ## Repository
 
 | Path | Content |
-|---|---|
+| --- | --- |
 | `firmware/Arthur` | Main robot: `mcu` and `pi` |
 | `firmware/Knights` | SIMA firmware (ESP-IDF), one file per role |
 | `firmware/common/components` | Shared code: protocol, comms, config, IMU, motors, SIMA logic |
@@ -39,28 +39,14 @@ Each Knight has an IMU and ToF sensors. The camera position is fused with the IM
 ## Progress
 
 - [x] Repository structure
-- [ ] Fill in `docs/parameters.md`
-- [ ] Knights: empty project builds
+- [x] Simulation startup
+- [x] Knights: empty project builds
+- [x] Motor control HAL
+- [ ] Wifi driver
+- [ ] IMU HAL
 - [ ] Protocol and heartbeat (dongle to one Knight)
-- [ ] Motor control and IMU
-- [ ] ToF obstacle stop
-- [ ] Camera position and fusion
-- [ ] Roles: holder, shooter, toucher
-- [ ] Arthur: drive base and stone mechanism
-- [ ] Simulation: first prototype written, needs testing
-- [ ] Full 100 s match rehearsal
-
-## Conventions
-
-- `sima_core` uses no ESP-IDF or FreeRTOS calls, so it also runs on a PC.
-- Only `task_control` commands the motors.
-- Each parameter lives in one place.
-- Do not commit `build/`, `managed_components/`, `sdkconfig` or `__pycache__/`.
-
-## Safety
-
-Every moving robot needs an emergency stop. Knights stop if the heartbeat is lost.
 
 ## Rules
 
 The official PDFs in `docs/` take priority over anything written here. Check for newer versions on [eurobot.org](https://www.eurobot.org/).
+The rest of documents in `docs/` will be data sheets, technical documents, and images.

@@ -1,2 +1,6 @@
-idf_component_register(SRCS "main.c" INCLUDE_DIRS "." REQUIRES )
+idf_component_register(
+    SRC_DIRS      "." "roles"
+    INCLUDE_DIRS  "."
+    REQUIRES  hal_motor driver
+)
 

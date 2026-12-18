@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 4.5.1)
+cmake_minimum_required(VERSION 3.16)
 
 set(EXTRA_COMPONENT_DIRS ${CMAKE_CURRENT_LIST_DIR}/../common/components)
 

@@ -4,3 +4,6 @@ build/
 managed_components/
 */.clangd
 __pycache__/
+sdkconfig
+sdkconfig.old
+.clangd

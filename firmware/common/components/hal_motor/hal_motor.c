@@ -1,5 +1,10 @@
-#include "hal_motor.h"
+/**
+ *  @file hal_motor.c
+ *  @author Mohamed Ayad <mohamed.ayad32@proton.me>
+ *  @date 2026-12-19
+ */
 
+#include "hal_motor.h"
 #include "esp_check.h"
 #include <math.h>
 
@@ -11,12 +16,32 @@ static const char *TAG = "hal_motor";
 static motor_t s_motor[MOTOR_COUNT];
 static motor_cfg_t s_cfg[MOTOR_COUNT];
 
+/**
+ * @brief Force both generator pins low and mark the motor as inactive.
+ */
 static void coast(motor_t *m) {
   mcpwm_generator_set_force_level(m->gen[0], 0, true);
   mcpwm_generator_set_force_level(m->gen[1], 0, true);
   m->active = -1;
 }
 
+/**
+ * @brief Initialize motor control device in ESP32-S3 (group_id = 0)
+ *
+ * @details MCPWM is an ESP32-S3 peripherale that controls motor PWM without CPU
+ * intervention. It uses this pipeline: Timer -> Operator -> Comparator ->
+ * Generator -> Motor.
+ *
+ * @param[in] cfg Motor configurations for the used motors. Defaults are
+ * two: Left and right.
+ *
+ * @return esp_err_t:
+ *  - ESP_OK: Timer created successfully
+ *  - ESP_ERR_INVALID_ARG: Invalid argument
+ *  - ESP_ERR_NO_MEM: Out of memory
+ *  - ESP_ERR_NOT_FOUND: All hardware timers in use
+ *  - ESP_FAIL: Other error
+ */
 esp_err_t motor_init(const motor_cfg_t cfg[MOTOR_COUNT]) {
   mcpwm_timer_handle_t timer;
   mcpwm_timer_config_t tcfg = {
@@ -71,6 +96,12 @@ esp_err_t motor_init(const motor_cfg_t cfg[MOTOR_COUNT]) {
   return ESP_OK;
 }
 
+/**
+ * @brief Feed a motor with control input u, where |u| <= 1.
+ *
+ * @param[in] side Motor enumeration (e.g. MOTOR_RIGHT).
+ * @param[in] u    Control input, clamped to [-1, 1].
+ */
 void motor_set(motor_side_t side, float u) {
 
   if (side >= MOTOR_COUNT)
@@ -108,6 +139,9 @@ void motor_set(motor_side_t side, float u) {
   }
 }
 
+/**
+ * @brief Stop all the motors (coasting).
+ */
 void motor_stop(void) {
   for (int i = 0; i < MOTOR_COUNT; i++)
     coast(&s_motor[i]);

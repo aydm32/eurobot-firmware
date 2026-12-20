@@ -39,12 +39,17 @@ Each Knight has an IMU, ToF, and maybe encoders. The camera position is fused wi
 ## Progress
 
 - [x] Repository structure
-- [x] Simulation startup
+- [x] Simulation startup (GAZEBO + ROS2)
 - [x] Knights: empty project builds
-- [x] Motor control HAL
-- [ ] Wifi driver
-- [ ] IMU HAL
-- [ ] Protocol and heartbeat (dongle to one Knight)
+- [x] Motor control (MCPWM)HAL
+- [x] Wifi (ESP-NOW) components/comms/
+- [x] CRC16 error checking
+- [x] Protocol and heartbeat (dongle to one Knight)
+- [ ] Tests over the network
+- [ ] IMU HAL (MPU6500, IMC42688-p)
+- [ ] dongle firmware
+- [ ] Tasks design and time budget
+- [ ] Roles functions (waiting hardware to be ready)
 
 ## Rules
 

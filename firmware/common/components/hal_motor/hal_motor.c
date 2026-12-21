@@ -3,7 +3,6 @@
  *  @author Mohamed Ayad <mohamed.ayad32@proton.me>
  *  @date 2026-12-19
  */
-
 #include "hal_motor.h"
 #include "esp_check.h"
 #include <math.h>

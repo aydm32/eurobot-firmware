@@ -26,6 +26,7 @@ int proto_pack(uint8_t *out, size_t out_max, uint8_t type, uint8_t src,
 
 /**
  * @brief Unpack the message to be used in the reciever
+ *
  */
 int proto_unpack(const uint8_t *in, size_t n, proto_hdr_t *h,
                  const uint8_t **payload) {

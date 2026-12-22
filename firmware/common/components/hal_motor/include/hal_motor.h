@@ -21,3 +21,4 @@ typedef struct {
 esp_err_t motor_init(const motor_cfg_t cfg[MOTOR_COUNT]);
 void motor_set(motor_side_t side, float u);
 void motor_stop(void);
+void motor_enable(void);

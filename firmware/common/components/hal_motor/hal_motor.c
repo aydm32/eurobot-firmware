@@ -14,6 +14,7 @@ static const char *TAG = "hal_motor";
 
 static motor_t s_motor[MOTOR_COUNT];
 static motor_cfg_t s_cfg[MOTOR_COUNT];
+static volatile bool s_stopped;
 
 /**
  * @brief Force both generator pins low and mark the motor as inactive.
@@ -102,7 +103,8 @@ esp_err_t motor_init(const motor_cfg_t cfg[MOTOR_COUNT]) {
  * @param[in] u    Control input, clamped to [-1, 1].
  */
 void motor_set(motor_side_t side, float u) {
-
+  if (s_stopped)
+    return;
   if (side >= MOTOR_COUNT)
     return;
 
@@ -142,6 +144,12 @@ void motor_set(motor_side_t side, float u) {
  * @brief Stop all the motors (coasting).
  */
 void motor_stop(void) {
+  s_stopped = true;
   for (int i = 0; i < MOTOR_COUNT; i++)
     coast(&s_motor[i]);
 }
+
+/**
+ * @brief Enables the motors by setting s_stopped=false.
+ */
+void motor_enable(void) { s_stopped = false; }
